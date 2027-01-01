@@ -1,0 +1,9 @@
+# Replace the examples with exact native model IDs from Zed.
+supervisor:
+  model: provider/supervisor-model
+planner:
+  model: provider/planner-model
+executor:
+  model: provider/local-executor-model
+  # Total slots on the endpoint, including other sessions using it.
+  local_parallel_instances: 1
