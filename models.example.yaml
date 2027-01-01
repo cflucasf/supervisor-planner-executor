@@ -7,5 +7,5 @@ operator:
   model: provider/operator-model
 executor:
   model: provider/local-executor-model
-  # Total slots on the endpoint, including other sessions using it.
+  # Total local executor slots dedicated to this supervisor workflow.
   local_parallel_instances: 1

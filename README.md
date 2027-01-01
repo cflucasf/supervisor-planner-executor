@@ -21,7 +21,7 @@ git clone git@github.com:cflucasf/supervisor-planner-executor.git ~/.agents/skil
 cp ~/.agents/skills/supervisor-planner-executor/models.example.yaml ~/.agents/skills/supervisor-planner-executor/models.yaml
 ```
 
-Edit `models.yaml` with the exact native model IDs available in Zed for each role and the total number of parallel inference slots on the local executor endpoint. This file is ignored by Git. Existing installations must add an `operator.model` assignment before delegating with the updated skill; it may use the same model ID as the planner. Its role-to-model assignments are authoritative for this workflow; it does not change Zed's active model or inference-server settings, nor enforce concurrency. Configure Zed to use the assigned model for the top-level supervisor session. If a required model is unavailable, report the blocker rather than substituting another model.
+Edit `models.yaml` with the exact native model IDs available in Zed for each role and the total number of local executor slots dedicated to this supervisor workflow. This file is ignored by Git. Existing installations must add an `operator.model` assignment before delegating with the updated skill; it may use the same model ID as the planner. Its role-to-model assignments and dedicated executor capacity are authoritative for this workflow; it does not change Zed's active model or inference-server settings, nor enforce concurrency. Configure Zed to use the assigned model for the top-level supervisor session. If a required model is unavailable, report the blocker rather than substituting another model.
 
 Open a new Zed assistant conversation and select `supervisor-planner-executor` from the skills menu. To opt in from a project, add a short instruction to its `AGENTS.md`:
 
