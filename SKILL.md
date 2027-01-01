@@ -7,7 +7,7 @@ description: Orchestrate multi-step engineering work with a supervisor, a read-o
 
 Use this skill to coordinate nontrivial delegated engineering work and reduce unnecessary effort by the most expensive model. The supervisor should reserve its capacity for hard reasoning, design and contract decisions, approvals, and integration; a planner can map and decompose work after those decisions are settled, an operator can perform bounded operational objectives, and executors can carry out granular implementation changes. This is an intended efficiency goal, not a guarantee of lower token use or cost: delegation and coordination also have overhead.
 
-Seek useful independent work and run it concurrently when dependencies, write boundaries, and available capacity make that safe. Do not split work merely to fill slots. Give executors narrow, specific briefs: some local models may second-guess, loop on tool calls, or lose focus when assignments are broad or underspecified. Executors can make ordinary local judgments within the brief, but should escalate unresolved contract or design decisions.
+Seek useful independent work and run it concurrently, including Operator work alongside Executors, when dependencies, write boundaries, and available capacity make that safe. Do not split work merely to fill slots. Give executors narrow, specific briefs: some local models may second-guess, loop on tool calls, or lose focus when assignments are broad or underspecified. Executors can make ordinary local judgments within the brief, but should escalate unresolved contract or design decisions.
 
 Use this skill to coordinate work, not to override the user's scope, project contracts, or validation gates.
 

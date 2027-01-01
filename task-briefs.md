@@ -2,17 +2,17 @@
 
 ## Executor granularity gate
 
-An independently usable behavior is a slice, not necessarily a worker task. Default to **one transformation at one named function, type, test, or heading in one writable file**. Separate parsing, AST initialization, rejection rules, and test authoring even when they share a file. A temporarily noncompiling intermediate patch is not a reason to bundle. The supervisor must approve a coupled exception and explain why sequencing would be unsafe.
+An independently usable behavior is a slice, not necessarily a worker task. Default to **one transformation at one named function, type, test, or heading in one writable file**. Resolve ambiguity and discovery during planning; keep distinct objectives separate even when they share a file. A temporarily noncompiling intermediate patch is not by itself a reason to bundle.
 
-For every proposed executor task, ask whether it requires multiple stages, broad specification discovery, multiple independent objectives, an implementation choice, or a portion another worker could perform independently. If yes, resolve the choice or discovery during planning, split the work, or justify a coupled exception. Mark prerequisites explicitly and sequence tasks touching the same file.
+The supervisor may approve a bounded bundle of exact edits across named sites or files when they serve one objective, the interfaces and anchors are settled, and the brief specifies each edit, writable path, check, tool budget, and stop condition. For example, synchronizing a sample, its C++ caller, and its README can qualify; deciding deduction rules while rewriting the validator cannot. Prefer separate tasks when they reduce risk or enable useful concurrency. Mark prerequisites explicitly and sequence tasks touching the same file.
 
 ## Planner request
 
-Start with `Role: Planner` and state that the assignment is read-only, with no delegation. Give the approved subset, authoritative contract references, expected behavior and validation gate, known source starting points, search boundary, and available executor capacity. Request dependency-ordered executor and Operator briefs and precise blockers, not implementation or approval.
+Start with `Role: Planner` and state that the assignment is read-only, with no delegation. Give the approved subset, authoritative contract references, expected behavior and validation gate, known source starting points, search boundary, and available executor capacity. Request dependency-ordered Executor and Operator briefs and precise blockers. For substantial routine changes, request separately reviewable proposed diffs or exact code-level edits in the response, not working-tree changes or approval.
 
 ## Operator brief
 
-Use one coherent operational objective, not the Executor's atomic transformation limit. Specify exact writable paths, stable prerequisites, required checks, permitted corrections, and stop conditions. Multiple related steps are allowed; unrelated objectives should be separated. For validation, distinguish read-only source scope from authorized build artifacts or logs.
+Use one coherent operational objective, not the Executor's default one-site limit. Specify exact writable paths, stable prerequisites, required checks, permitted corrections, and stop conditions. Multiple related steps are allowed; unrelated objectives should be separated. For validation, distinguish read-only source scope from authorized build artifacts or logs.
 
 ```text
 Role: Operator
@@ -50,7 +50,7 @@ Writable paths: <exact files or none>
 Read-only prerequisites: <exact paths/sites or none>
 
 Change
-- <applicable contract excerpt; one named site; exact patch or steps; required outcome>
+- <applicable contract excerpt; named site or approved bundle sites; exact patch or steps; required outcome>
 - <excluded adjacent work; permitted tool calls and their purpose>
 
 Check
@@ -67,7 +67,7 @@ Supply the exact old/new text or concrete patch steps, helper interfaces, and re
 
 The mechanical-edit default below applies to Executors; Operators follow their bounded objective and explicit permissions.
 
-- Mechanical edit: one targeted read and one edit by default. The brief must name any additional permitted call. If an anchor is missing or the edit fails, return the tool result; do not switch tools, broaden the search, or attempt an alternative patch unless the brief explicitly authorizes a named correction. No post-edit reread, diagnostics, or other checks unless requested.
+- Mechanical edit: one targeted read and one edit by default. The brief must name any additional permitted call, including the budget for an approved bundle. If an anchor is missing or the edit fails, return the tool result; do not switch tools, broaden the search, or attempt an alternative patch unless the brief explicitly authorizes a named correction. No post-edit reread, diagnostics, or other checks unless requested.
 - Research: every call must answer a concrete question. Do not repeat successful reads or equivalent searches against unchanged content. For one missing fact, make at most one alternative lookup unless the brief is stricter; use the known file/site if available. After two unsuccessful attempts, stop. Do not restart the search after compaction.
 - Run only the named checks. If authorized, make at most one focused correction for a straightforward check failure. Stop once acceptance is met or scope, prerequisites, or checks block progress. No polishing or second plan.
 
