@@ -5,6 +5,10 @@ description: Orchestrate multi-step engineering work with a supervisor, a read-o
 
 # Supervisor–Planner–Executor
 
+Use this skill to coordinate nontrivial delegated engineering work and reduce unnecessary effort by the most expensive model. The supervisor should reserve its capacity for hard reasoning, design and contract decisions, approvals, and integration; a planner can map and decompose work after those decisions are settled, and executors can carry out concrete, bounded changes. This is an intended efficiency goal, not a guarantee of lower token use or cost: delegation and coordination also have overhead.
+
+Seek useful independent work and run it concurrently when dependencies, write boundaries, and available capacity make that safe. Do not split work merely to fill slots. Give executors narrow, specific briefs: some local models may second-guess, loop on tool calls, or lose focus when assignments are broad or underspecified. Executors can make ordinary local judgments within the brief, but should escalate unresolved contract or design decisions.
+
 Use this skill to coordinate work, not to override the user's scope, project contracts, or validation gates.
 
 ## Establish your role first
@@ -16,7 +20,7 @@ Use this skill to coordinate work, not to override the user's scope, project con
 ## Run the workflow
 
 1. Read [Orchestration](orchestration.md) for authority, planning, scheduling, and integration rules.
-2. Read your local `models.yaml` in this skill directory when selecting models or dispatching work. If it is missing or invalid, ask for configuration before delegating; do not use the values in [the example](models.example.yaml) as live settings. The file guides the supervisor; it does not configure Zed or enforce concurrency.
+2. Read your local `models.yaml` in this skill directory before dispatching work. Its model IDs are the authoritative role-to-model assignments, not preferences: do not select a different model or substitute another provider. If the file is missing or invalid, ask for configuration before delegating; do not use the values in [the example](models.example.yaml) as live settings. The file specifies the models the workflow requires but does not configure Zed or enforce concurrency. If a required model is unavailable, report the blocker rather than substituting.
 3. Use [Task briefs](task-briefs.md) to frame planning requests, approve granular executor tasks, and collect evidence.
 
 Skip the planning handoff for a straightforward edit whose exact patch and check are already known. Do not skip a project gate to save tokens.

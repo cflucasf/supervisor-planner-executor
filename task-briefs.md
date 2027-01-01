@@ -12,7 +12,7 @@ Start with `Role: Planner` and state that the assignment is read-only, with no d
 
 ## Executor brief
 
-Use plaintext with this structure; substitute actual values before dispatch:
+Use plaintext with this structure; substitute actual values before dispatch. Make the assignment narrow and concrete enough that an executor—especially a local model—can act without broad rediscovery or ambiguous design choices. Specify the expected transformation and permitted checks, while leaving ordinary local implementation judgment intact.
 
 ```text
 Role: Executor
@@ -33,7 +33,7 @@ Stop
 - <report status and evidence; no further work or delegation>
 ```
 
-Supply the exact old/new text or concrete patch steps, helper interfaces, and required diagnostics for mechanical edits. A spec heading is attribution, not an order to rediscover the contract. A read-only task instead gets a concrete question, starting location, search boundary, and evidence to return. Name project-specific requirements for compile/link or external caller validation when relevant, and leave combined validation to the supervisor.
+Supply the exact old/new text or concrete patch steps, helper interfaces, and required diagnostics for mechanical edits. A spec heading is attribution, not an order to rediscover the contract. Do not make an executor re-decide settled design or contract questions. A read-only task instead gets a concrete question, starting location, search boundary, and evidence to return. Name project-specific requirements for compile/link or external caller validation when relevant, and leave combined validation to the supervisor.
 
 ## Tool budget and stop conditions
 
