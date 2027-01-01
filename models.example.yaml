@@ -3,6 +3,8 @@ supervisor:
   model: provider/supervisor-model
 planner:
   model: provider/planner-model
+operator:
+  model: provider/operator-model
 executor:
   model: provider/local-executor-model
   # Total slots on the endpoint, including other sessions using it.

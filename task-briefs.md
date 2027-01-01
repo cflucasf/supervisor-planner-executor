@@ -1,14 +1,42 @@
 # Task briefs and evidence
 
-## Granularity gate
+## Executor granularity gate
 
 An independently usable behavior is a slice, not necessarily a worker task. Default to **one transformation at one named function, type, test, or heading in one writable file**. Separate parsing, AST initialization, rejection rules, and test authoring even when they share a file. A temporarily noncompiling intermediate patch is not a reason to bundle. The supervisor must approve a coupled exception and explain why sequencing would be unsafe.
 
-For every proposed task, ask whether it requires multiple stages, broad specification discovery, multiple independent objectives, an implementation choice, or a portion another worker could perform independently. If yes, resolve the choice or discovery during planning, split the work, or justify a coupled exception. Mark prerequisites explicitly and sequence tasks touching the same file.
+For every proposed executor task, ask whether it requires multiple stages, broad specification discovery, multiple independent objectives, an implementation choice, or a portion another worker could perform independently. If yes, resolve the choice or discovery during planning, split the work, or justify a coupled exception. Mark prerequisites explicitly and sequence tasks touching the same file.
 
 ## Planner request
 
-Start with `Role: Planner` and state that the assignment is read-only, with no delegation. Give the approved subset, authoritative contract references, expected behavior and validation gate, known source starting points, search boundary, and available executor capacity. Request dependency-ordered executor briefs and precise blockers, not implementation or approval.
+Start with `Role: Planner` and state that the assignment is read-only, with no delegation. Give the approved subset, authoritative contract references, expected behavior and validation gate, known source starting points, search boundary, and available executor capacity. Request dependency-ordered executor and Operator briefs and precise blockers, not implementation or approval.
+
+## Operator brief
+
+Use one coherent operational objective, not the Executor's atomic transformation limit. Specify exact writable paths, stable prerequisites, required checks, permitted corrections, and stop conditions. Multiple related steps are allowed; unrelated objectives should be separated. For validation, distinguish read-only source scope from authorized build artifacts or logs.
+
+```text
+Role: Operator
+Task: <unique ID>
+Dependencies: <IDs or none>
+Writable paths: <exact files or none; authorized artifacts if applicable>
+Read-only prerequisites: <paths/sites or none>
+
+Objective
+- <one coherent operational objective>
+
+Requirements
+- <approved semantics, required actions, exact checks and expected outcomes>
+
+Boundaries
+- <excluded work, permitted corrections, escalation conditions>
+- <no contract changes, scope expansion, acceptance or delegation>
+
+Return
+- <artifacts, exact commands and exit codes, relevant diagnostics, log paths>
+- <status, blockers, remaining work>
+```
+
+Use a proportional tool budget; avoid repeated reads and stop when the objective is met or blocked. Never turn validation into unapproved implementation or alter checks to obtain a passing result.
 
 ## Executor brief
 
@@ -33,9 +61,11 @@ Stop
 - <report status and evidence; no further work or delegation>
 ```
 
-Supply the exact old/new text or concrete patch steps, helper interfaces, and required diagnostics for mechanical edits. A spec heading is attribution, not an order to rediscover the contract. Do not make an executor re-decide settled design or contract questions. A read-only task instead gets a concrete question, starting location, search boundary, and evidence to return. Name project-specific requirements for compile/link or external caller validation when relevant, and leave combined validation to the supervisor.
+Supply the exact old/new text or concrete patch steps, helper interfaces, and required diagnostics for mechanical edits. A spec heading is attribution, not an order to rediscover the contract. Do not make an executor re-decide settled design or contract questions. A read-only task instead gets a concrete question, starting location, search boundary, and evidence to return. Name project-specific requirements for compile/link or external caller validation when relevant, and leave combined validation to the supervisor or commissioned Operator.
 
 ## Tool budget and stop conditions
+
+The mechanical-edit default below applies to Executors; Operators follow their bounded objective and explicit permissions.
 
 - Mechanical edit: one targeted read and one edit by default. The brief must name any additional permitted call. If an anchor is missing or the edit fails, return the tool result; do not switch tools, broaden the search, or attempt an alternative patch unless the brief explicitly authorizes a named correction. No post-edit reread, diagnostics, or other checks unless requested.
 - Research: every call must answer a concrete question. Do not repeat successful reads or equivalent searches against unchanged content. For one missing fact, make at most one alternative lookup unless the brief is stricter; use the known file/site if available. After two unsuccessful attempts, stop. Do not restart the search after compaction.
@@ -45,4 +75,4 @@ Supply the exact old/new text or concrete patch steps, helper interfaces, and re
 
 Return task ID; status (`completed`, `partial`, or `blocked`); measured elapsed time if available; changed paths and concise summary; relevant contract references or divergences; exact checks, outcomes, skipped checks with reasons, and log paths; and correction attempts or remaining work. For blockers include the missing fact, locations or queries inspected, relevant tool results, and smallest question for the supervisor. Report conflicting evidence, not full source or verbose logs.
 
-The supervisor records dispatch and completion times when observable. When comparing workflow performance, separate planning, worker execution, supervisor review/rework, and final validation. Separate build and test time when logs show it. Use actual prompt and generation metrics only when available; wall time alone does not establish token savings.
+The supervisor records dispatch and completion times when observable. When comparing workflow performance, separate supervisor decision work, operational work and coordination where observable, planning, Operator execution, Executor execution, supervisor review/rework, and final validation (avoid double-counting). Separate build and test time when logs show it. Use actual prompt and generation metrics only when available; wall time alone does not establish token savings.
