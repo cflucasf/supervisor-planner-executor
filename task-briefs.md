@@ -8,7 +8,12 @@ The supervisor may approve a bounded bundle of exact edits across named sites or
 
 ## Planner request
 
-Start with `Role: Planner` and state that the assignment is read-only, with no delegation. Give the approved subset, authoritative contract references, expected behavior and validation gate, known source starting points, search boundary, and available executor capacity. Request dependency-ordered Executor and Operator briefs and precise blockers. For substantial routine changes, request separately reviewable proposed diffs or exact code-level edits in the response, not working-tree changes or approval.
+Start with `Role: Planner`, name the mode, and state that the assignment is read-only, with no delegation. Give the approved subset, authoritative contract references, expected behavior and validation gate, known source starting points, search boundary, and available worker capacity.
+
+- **Discovery:** Use when an unresolved contract, interface, or implementation boundary prevents a safe handoff. Return a targeted source map, unresolved decisions with supporting evidence, and the smallest next lookup or decision needed. Resolve routine source-mapping questions within scope; leave contract and design decisions to the supervisor.
+- **Implementation handoff (default once the contract and slice are settled):** Return the first dispatch-ready patch or the first safe wave of independent tasks. For each edit, include a separately reviewable proposed diff or exact code-level steps with named files and anchors, prerequisites, and a focused acceptance check. Use Executor or Operator briefs as appropriate. An algorithm or roadmap alone does not satisfy this mode. Return proposals in the response; do not change the working tree or approve the work.
+
+If only part of the slice is ready, return the ready briefs and identify the specific missing fact or decision blocking the rest. Do not delay the first wave to draft downstream patches or guess at unresolved interfaces.
 
 ## Operator brief
 
